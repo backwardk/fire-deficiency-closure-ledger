@@ -1,0 +1,45 @@
+.venv/
+__pycache__/
+*.pyc
+.codex_tmp/
+.test_data/
+.qa_data/
+.perf-*/
+build/
+dist/
+logs/*.log
+backups/*.zip
+data/*.db-wal
+data/*.db-shm
+# 可再生成的构建与本机测试产物
+build_*/
+dist_*/
+.exe_qa/
+webview-profile/
+.pytest_cache/
+
+# 本机运行数据
+data/*.db
+data/attachments/
+data/uploads/
+data/staging/
+data/exports/
+
+# 公开源码仓库不得提交的本地、交付与真实样表资料
+data/
+backups/
+logs/
+deliveries/
+dist/
+build/
+archive/
+reports/
+.docx_qa/
+.exe_qa/
+tmp/
+缺失汇总-W23.xlsx
+*.db
+*.sqlite
+*.pfx
+*.pem
+*.key

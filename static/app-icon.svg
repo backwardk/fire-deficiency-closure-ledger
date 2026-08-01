@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="消防缺失闭环台账">
+  <rect x="28" y="28" width="968" height="968" rx="214" fill="#34243D"/>
+  <rect x="42" y="42" width="940" height="940" rx="200" fill="none" stroke="#74428A" stroke-width="24"/>
+  <g fill="none" stroke-linejoin="round">
+    <rect x="429" y="300" width="330" height="500" rx="130" stroke="#A44787" stroke-width="82" transform="rotate(45 594 550)"/>
+    <rect x="265" y="300" width="330" height="500" rx="130" stroke="#FFFFFF" stroke-width="82" transform="rotate(-45 430 550)"/>
+    <path d="M533 578 L618 663" stroke="#A44787" stroke-width="82" stroke-linecap="round"/>
+  </g>
+  <path d="M512 146 L534 196 L584 218 L534 240 L512 290 L490 240 L440 218 L490 196 Z" fill="#DDBBE8"/>
+</svg>

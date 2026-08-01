@@ -1,0 +1,4 @@
+/* 样式入口：按布局、组件、页面加载，保持离线本地资源。 */
+@import url("/static/styles/layout.css");
+@import url("/static/styles/components.css");
+@import url("/static/styles/pages.css");
