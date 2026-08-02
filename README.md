@@ -27,6 +27,6 @@ python -m venv .venv
 
 ## 作者
 
-蒋荞宇 / Orion Jiang。AI 协作：OpenAI GPT-5.6 Sol。
+ Orion Jiang。AI 协作：OpenAI GPT-5.6。
 
 本仓库暂未附带开源许可证；使用、复制或再发布前请先联系作者确认授权。
