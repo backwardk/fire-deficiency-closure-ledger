@@ -14,10 +14,13 @@ async function main() {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(baseUrl, { waitUntil: "networkidle" });
-    await page.fill("#authUsername", process.env.UI_USERNAME || "admin");
-    await page.fill("#authPassword", process.env.UI_PASSWORD || "Admin123456");
-    await page.click("#authSubmit");
-    await page.waitForSelector("#appShell:not(.hidden)");
+    // 源码回归使用手动账号；桌面版默认自动管理员，两种模式都必须可进入管理员页。
+    if (!(await page.locator("#appShell").isVisible())) {
+      await page.fill("#authUsername", process.env.UI_USERNAME || "admin");
+      await page.fill("#authPassword", process.env.UI_PASSWORD || "Admin123456");
+      await page.click("#authSubmit");
+      await page.waitForSelector("#appShell:not(.hidden)");
+    }
     await page.click('[data-view="admin"]');
     await page.waitForSelector('#admin:not(.hidden) #enterpriseAuthStatus');
     const status = await page.$eval("#enterpriseAuthStatus", (element) => ({
