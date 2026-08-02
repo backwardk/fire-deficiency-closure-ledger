@@ -23,7 +23,7 @@ for (const id of expectedDialogs) {
     throw new Error(`弹窗缺少关闭入口：${id}`);
   }
 }
-for (const token of ["workspaceBusy", "setWorkspaceBusy", "navigationBusy", "data-review-blocker-action", "runButtonAction", "TOAST_DURATIONS", "toast-enter"]) {
+for (const token of ["workspaceBusy", "setWorkspaceBusy", "navigationBusy", "data-review-blocker-action", "runButtonAction", "TOAST_DURATIONS", "toast-enter", "enterpriseAuthStatus", "/api/admin/authentication"]) {
   if (!html.includes(token) && !js.includes(token)) throw new Error(`缺少交互契约：${token}`);
 }
 console.log("UI_INTERACTION_CONTRACT_OK");

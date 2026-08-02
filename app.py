@@ -37,6 +37,7 @@ from importers.excel_parser import (
     ExcelImportParser,
 )
 
+from missing_summary.authentication import AUTHENTICATION
 from missing_summary.backups import (
     create_backup,
     restore_backup,
@@ -174,7 +175,7 @@ API_REQUEST_CONDITION = threading.Condition()
 ACTIVE_API_REQUESTS = 0
 MAINTENANCE_ACTIVE = False
 MAINTENANCE_OWNER: int | None = None
-APP_VERSION = "0.6.25"
+APP_VERSION = "0.6.26"
 APP_AUTHOR = "Orion Jiang"
 APP_AI_COLLABORATOR = "OpenAI GPT-5.6"
 
@@ -5079,6 +5080,9 @@ class AppHandler(SimpleHTTPRequestHandler):
             elif parsed.path == "/api/admin/local-ai":
                 require_user(self, ("admin",))
                 response_json(self, local_ai_public_config(get_local_ai_settings()))
+            elif parsed.path == "/api/admin/authentication":
+                require_user(self, ("admin",))
+                response_json(self, AUTHENTICATION.enterprise_status())
             elif parsed.path == "/api/dictionaries":
                 include_inactive = user["role"] == "admin" and query.get("include_inactive") == ["1"]
                 response_json(self, {"categories": LOOKUP_CATEGORIES, "items": get_lookup_values(include_inactive)})
@@ -5614,8 +5618,16 @@ class AppHandler(SimpleHTTPRequestHandler):
         if len(attempts) >= 5:
             raise AppError("登录失败次数过多，请 5 分钟后再试。", HTTPStatus.TOO_MANY_REQUESTS)
         with db() as conn:
-            row = conn.execute("SELECT * FROM users WHERE username = ? COLLATE NOCASE AND active = 1", (username,)).fetchone()
-            if not row or not verify_password(row["password_hash"], password):
+            row = AUTHENTICATION.local.authenticate_account(
+                username,
+                password,
+                lambda account: conn.execute(
+                    "SELECT * FROM users WHERE username = ? COLLATE NOCASE AND active = 1",
+                    (account,),
+                ).fetchone(),
+                verify_password,
+            )
+            if not row:
                 attempts.append(now_mono)
                 raise AppError("用户名或密码错误。", HTTPStatus.UNAUTHORIZED)
             role_is_guest = row["role"] == "guest"

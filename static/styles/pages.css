@@ -1797,6 +1797,16 @@ body .admin-dictionary-grid > .surface { margin-bottom: 0; padding: 18px; }
 body .admin-tab-panel.audit-panel { grid-column: auto; }
 body .admin-tab-panel .list { max-height: calc(100vh - 270px); overflow: auto; }
 
+/* 统一认证暂仅展示状态，避免未配置时制造无效操作入口。 */
+.enterprise-auth-status {
+  margin: 0 0 12px;
+  padding: 9px 11px;
+  border-left: 3px solid var(--accent, #7652bb);
+  background: var(--surface-subtle, #f5f2fb);
+  color: var(--muted);
+  font-size: 12px;
+}
+
 body .compact-status-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 body .tools-primary-actions,
 body .compact-diagnostics-panel { margin-bottom: 12px; }

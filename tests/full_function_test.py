@@ -519,6 +519,23 @@ def run_role_permission_tests() -> None:
         conn.execute("DELETE FROM users WHERE username IN ('legacy-reviewer', 'legacy-viewer')")
 
 
+def run_authentication_framework_api_tests() -> None:
+    """验证 OIDC 仅为只读预留，未配置时本地认证和游客边界不变。"""
+    admin_cookie, _ = api_test.session_login("admin", "Admin123456")
+    status, _ = api_test.request("/api/admin/authentication", cookie=admin_cookie)
+    assert status == {
+        "provider": "oidc",
+        "enabled": False,
+        "status": "not_configured",
+        "label": "统一认证：未配置（后续由 IT 对接）",
+        "network_access": False,
+        "identity_fields": ["issuer", "subject", "username", "display_name", "employee_id", "group_ids"],
+        "active_provider": "local",
+    }
+    guest_cookie, _ = api_test.session_guest()
+    api_test.request("/api/admin/authentication", cookie=guest_cookie, expected=403)
+
+
 def run_registration_tests() -> None:
     """登录页注册只能生成待启用工程师账号，管理员启用前不能取得业务权限。"""
     admin_cookie, admin_csrf = api_test.session_login("admin", "Admin123456")
@@ -1910,6 +1927,7 @@ def main() -> None:
         run_phase_tests()
         run_phase_3_5_tests()
         run_role_permission_tests()
+        run_authentication_framework_api_tests()
         run_registration_tests()
         run_no_photo_exception_tests()
         run_disposition_traceability_tests()

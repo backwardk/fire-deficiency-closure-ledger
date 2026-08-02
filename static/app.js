@@ -1508,7 +1508,7 @@ function localAiFormPayload() {
 async function loadAdmin() {
   await ensureEfficiencyData();
   renderEfficiencyRules();
-  const [users, packages, dictionaries, themes, terms, templates, audit, localAi] = await Promise.all([
+  const [users, packages, dictionaries, themes, terms, templates, audit, localAi, authentication] = await Promise.all([
     api("/api/admin/users"),
     api("/api/package-types"),
     api("/api/dictionaries?include_inactive=1"),
@@ -1517,6 +1517,7 @@ async function loadAdmin() {
     api("/api/admin/import-templates"),
     api("/api/audit-logs?limit=100"),
     api("/api/admin/local-ai"),
+    api("/api/admin/authentication"),
   ]);
   state.users = users.items;
   state.packages = packages.items;
@@ -1536,6 +1537,7 @@ async function loadAdmin() {
   renderDictionaries(dictionaries);
   renderAudit(audit.items);
   renderLocalAiSettings(localAi);
+  $("#enterpriseAuthStatus").textContent = authentication.label || "统一认证：未配置（后续由 IT 对接）";
   activateAdminTab(state.adminTab);
 }
 
