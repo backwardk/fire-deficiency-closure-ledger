@@ -303,8 +303,8 @@ def run_phase_3_5_tests() -> None:
 
     tools, _ = api_test.request("/api/system-tools", cookie=admin_cookie)
     assert tools["version"] == app.APP_VERSION
-    assert tools["author"] == "蒋荞宇（Orion Jiang，）"
-    assert tools["ai_collaborator"] == "OpenAI GPT-5.6 Sol"
+    assert tools["author"] == "Orion Jiang"
+    assert tools["ai_collaborator"] == "OpenAI GPT-5.6"
     assert tools["listen_address"].startswith("127.0.0.1:")
     assert tools["database_path"] == str(app.DB_PATH)
     assert tools["defect_count"] >= 5

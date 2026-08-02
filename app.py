@@ -174,9 +174,9 @@ API_REQUEST_CONDITION = threading.Condition()
 ACTIVE_API_REQUESTS = 0
 MAINTENANCE_ACTIVE = False
 MAINTENANCE_OWNER: int | None = None
-APP_VERSION = "0.6.23"
-APP_AUTHOR = "蒋荞宇（Orion Jiang，）"
-APP_AI_COLLABORATOR = "OpenAI GPT-5.6 Sol"
+APP_VERSION = "0.6.25"
+APP_AUTHOR = "Orion Jiang"
+APP_AI_COLLABORATOR = "OpenAI GPT-5.6"
 
 
 def runtime_build_info() -> dict[str, str]:

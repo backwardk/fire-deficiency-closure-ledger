@@ -119,18 +119,26 @@ function formatBytes(value) {
   return `${(bytes / 1024 ** 2).toFixed(1)} MB`;
 }
 
+// 全站短提示规范：成功短、提醒稍长、失败可读但不阻塞下一次操作。
+const TOAST_DURATIONS = Object.freeze({ success: 3600, warning: 6000, error: 4000 });
+
 function toast(message, type = "success") {
   const element = $("#toast");
   const kind = type === true ? "error" : (["success", "warning", "error"].includes(type) ? type : "success");
   $("#toastMessage").textContent = message;
   element.classList.remove("success", "warning", "error");
   element.classList.add(kind);
+  element.dataset.toastKind = kind;
   element.setAttribute("role", kind === "error" ? "alert" : "status");
+  element.setAttribute("aria-live", kind === "error" ? "assertive" : "polite");
+  element.setAttribute("aria-atomic", "true");
+  // 先移除动画类并触发重排，保证连续两次失败均能看到新的提示动画。
+  element.classList.remove("toast-enter");
   element.classList.remove("hidden");
+  void element.offsetWidth;
+  element.classList.add("toast-enter");
   clearTimeout(toast.timer);
-  // 登录失败等错误提示保留足够阅读时间后自动消失，避免下一次登录无法分辨新旧提示。
-  const duration = kind === "error" ? 5200 : (kind === "warning" ? 6000 : 3600);
-  toast.timer = setTimeout(() => element.classList.add("hidden"), duration);
+  toast.timer = setTimeout(() => element.classList.add("hidden"), TOAST_DURATIONS[kind]);
 }
 
 function closeToast() {

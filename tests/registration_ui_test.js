@@ -40,7 +40,11 @@ async function main() {
     await page.click("#authSubmit");
     if ((await deniedResponse).status() !== 401) throw new Error("待启用账号提前获得了登录权限。");
     await page.waitForSelector("#toast.error:not(.hidden)");
-    await page.waitForFunction(() => document.querySelector("#toast")?.classList.contains("hidden"), null, { timeout: 7000 });
+    await page.waitForFunction(() => document.querySelector("#toast")?.classList.contains("hidden"), null, { timeout: 5500 });
+    const retryResponse = page.waitForResponse((response) => response.url().endsWith("/api/auth/login") && response.request().method() === "POST");
+    await page.click("#authSubmit");
+    if ((await retryResponse).status() !== 401) throw new Error("重复失败登录未返回预期状态。");
+    await page.waitForSelector("#toast.error.toast-enter:not(.hidden)");
     // 预期的401会被浏览器记录为资源加载错误，不应污染后续页面错误检查。
     errors.length = 0;
 

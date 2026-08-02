@@ -1974,6 +1974,12 @@ body td { font-size: 13px; }
 
 .toast.warning { border-left-color: #d18a25; }
 .toast.error { border-left-color: #c64d56; }
+.toast.toast-enter { animation: toast-enter .26s cubic-bezier(.2, .78, .28, 1); }
+@keyframes toast-enter {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  65% { opacity: 1; transform: translateY(-1px) scale(1); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 .toast #toastMessage { flex: 1; min-width: 0; }
 .toast-close {
   width: 28px;
@@ -1997,7 +2003,8 @@ body td { font-size: 13px; }
   .button,
   .icon-button,
   .filter-chip,
-  #defectRows tr.row-recently-updated > td {
+  #defectRows tr.row-recently-updated > td,
+  .toast.toast-enter {
     animation: none !important;
     transition: none !important;
   }

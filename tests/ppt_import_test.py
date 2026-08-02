@@ -194,13 +194,13 @@ def main() -> None:
         assert horizontal["suggestion"] == "调整并复测", horizontal
         assert horizontal["raw_status"] == "整改中", horizontal
 
-        separated_path = Path(tmp) / "消防缺失-2026.07.22-蒋荞宇.pptx"
+        separated_path = Path(tmp) / "消防缺失-2026.07.22-Orion Jiang.pptx"
         build_separated_textbox_pptx(separated_path)
         separated_sheets, separated_records, _ = app.parse_source_file(separated_path)
         assert len(separated_records) == 1, separated_records
         separated = separated_records[0]
         assert separated["values"]["inspection_date"] == "2026-07-22", separated
-        assert separated["values"]["inspector"] == "蒋荞宇", separated
+        assert separated["values"]["inspector"] == "Orion Jiang", separated
         assert separated["values"]["description"] == "FAB6 2F 消防控制室内声光报警器损坏", separated
         assert separated["values"]["building"] == "FAB6", separated
         assert separated["values"]["floor"] == "2F", separated
