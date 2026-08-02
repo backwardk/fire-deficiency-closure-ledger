@@ -21,8 +21,11 @@ async function main() {
       throw new Error(`自动管理员会话信息异常：${JSON.stringify(meta)}`);
     }
     await page.click("#accountMenuButton");
-    if (!(await page.locator("#accountLogoutMenuItem").evaluate((element) => element.classList.contains("hidden")))) {
-      throw new Error("本机自动管理员模式仍显示退出到登录页入口。");
+    if (await page.locator("#accountLogoutMenuItem").evaluate((element) => element.classList.contains("hidden"))) {
+      throw new Error("本机自动管理员模式缺少切换账号入口。");
+    }
+    if ((await page.locator("#accountLogoutLabel").textContent()).trim() !== "切换账号") {
+      throw new Error("本机自动管理员模式的账号切换文案不明确。");
     }
     if (!(await page.locator("#accountLoginMenuItem").evaluate((element) => element.classList.contains("hidden")))) {
       throw new Error("本机自动管理员模式仍显示账号登录入口。");
@@ -30,6 +33,12 @@ async function main() {
     if (await page.locator("#openRegistration").isVisible()) {
       throw new Error("本机自动管理员模式仍显示注册入口。");
     }
+    await page.click("#accountLogoutMenuItem");
+    await page.waitForSelector("#authShell:not(.hidden)");
+    await page.waitForSelector("#openRegistration:not(.hidden)");
+    await page.click("#openRegistration");
+    await page.waitForSelector("#registrationDialog[open]");
+    await page.click("#cancelRegistration");
     if (errors.length) throw new Error(`页面错误：${errors.join(" | ")}`);
     console.log("LOCAL_AUTO_ADMIN_UI_OK");
   } finally {

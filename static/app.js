@@ -128,9 +128,9 @@ function toast(message, type = "success") {
   element.setAttribute("role", kind === "error" ? "alert" : "status");
   element.classList.remove("hidden");
   clearTimeout(toast.timer);
-  if (kind !== "error") {
-    toast.timer = setTimeout(() => element.classList.add("hidden"), kind === "warning" ? 6000 : 3600);
-  }
+  // 登录失败等错误提示保留足够阅读时间后自动消失，避免下一次登录无法分辨新旧提示。
+  const duration = kind === "error" ? 5200 : (kind === "warning" ? 6000 : 3600);
+  toast.timer = setTimeout(() => element.classList.add("hidden"), duration);
 }
 
 function closeToast() {
@@ -237,7 +237,8 @@ function setAuthMode(mode) {
   $("#authUsername").disabled = isGuest;
   $("#authPassword").disabled = isGuest;
   $("#authSubmit").textContent = isGuest ? "直接查看" : "登录";
-  $("#openRegistration").classList.toggle("hidden", isGuest || $("#authForm").dataset.setup === "1" || Boolean(state.meta?.local_auto_admin));
+  const isManualLocalLogin = localStorage.getItem("missing_summary_manual_login") === "1";
+  $("#openRegistration").classList.toggle("hidden", isGuest || $("#authForm").dataset.setup === "1" || (Boolean(state.meta?.local_auto_admin) && !isManualLocalLogin));
   $("#authIntro").textContent = isGuest
     ? "游客模式仅提供总览、台账和缺失详情查看。"
     : "管理员和工程师使用本地账号登录。";
@@ -264,7 +265,8 @@ function showAuth(setup) {
   }
   $("#authPassword").autocomplete = setup ? "new-password" : "current-password";
   $("#authForm").dataset.setup = setup ? "1" : "0";
-  $("#openRegistration").classList.toggle("hidden", setup || state.authMode === "guest" || Boolean(state.meta?.local_auto_admin));
+  const isManualLocalLogin = localStorage.getItem("missing_summary_manual_login") === "1";
+  $("#openRegistration").classList.toggle("hidden", setup || state.authMode === "guest" || (Boolean(state.meta?.local_auto_admin) && !isManualLocalLogin));
   $("#returnAutoAdmin").classList.toggle("hidden", setup || !Boolean(state.meta?.local_auto_admin));
 }
 
@@ -2209,6 +2211,8 @@ $$("[data-auth-mode]").forEach((button) => button.addEventListener("click", () =
 
 $("#authForm").addEventListener("submit", async (event) => {
   event.preventDefault();
+  // 新一次登录尝试开始前清除旧错误，避免用户误认为是本次的反馈。
+  closeToast();
   try {
     const setup = event.currentTarget.dataset.setup === "1";
     const username = $("#authUsername").value.trim();
